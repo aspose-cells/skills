@@ -38,6 +38,46 @@ Cause: cell ranges must run top-left to bottom-right. "A1:C3" is valid; "C3:A1" 
 
 Fix: always order ranges top-left to bottom-right.
 
+### LLM invents CategoryData on Series instead of NSeries
+
+Symptom: compile error CS1061 "Series does not contain a definition for CategoryData".
+
+Cause: CategoryData lives on SeriesCollection (chart.NSeries), not on an individual Series. The LLM often puts it on series.CategoryData.
+
+Fix: set it once per chart with `chart.NSeries.CategoryData = "A1:A10"` — never per-series.
+
+### DataLabels.SetStyle does not exist
+
+Symptom: compile error CS1061 "DataLabels does not contain a definition for SetStyle".
+
+Cause: DataLabels has no SetStyle method. LLM invents it.
+
+Fix: use `dataLabels.Font` property to set color/size/bold, or `dataLabels.ApplyFont(Font)` to copy an existing font.
+
+### ChartPoint property is DataLabels (plural), not DataLabel
+
+Symptom: compile error CS1061 "ChartPoint does not contain a definition for DataLabel".
+
+Cause: the property name is always plural — DataLabels — even on a single point. Same pattern as series.DataLabels.
+
+Fix: write `chartPoint.DataLabels` (with an s).
+
+### Series and ChartPoint have no public constructor
+
+Symptom: compile error CS1729 "Series has no parameterless constructor" when writing `new Series()` or `new ChartPoint()`.
+
+Cause: these classes only exist as children of a chart; you cannot construct them directly.
+
+Fix: get Series via `chart.NSeries.Add(...)` or `chart.NSeries[i]`, get ChartPoint via `chart.NSeries[s].Points[i]`.
+
+### ChartTitle property does not exist — use Title
+
+Symptom: compile error CS1061 "Chart does not contain a definition for ChartTitle".
+
+Cause: the property is named Title, not ChartTitle. Same pattern for axes titles.
+
+Fix: use `chart.Title.Text`, and `chart.CategoryAxis.Title.Text` for axis titles.
+
 ## Create a chart
 
 `Charts.Add(type, upperLeftRow, upperLeftColumn, lowerRightRow, lowerRightColumn)` - the last four arguments are 0-based cell anchors in row, column, row, column order (not pixels, not 1-based).
@@ -103,7 +143,7 @@ chart.NSeries[s].Area.ForegroundColor = Color.SteelBlue;
 workbook.Save("custom.xlsx", SaveFormat.Xlsx);
 ```
 
-Hide the legend with `chart.ShowLegend = false`. Fix an axis scale with `chart.ValueAxis.IsAutomaticMaxValue = false; chart.ValueAxis.MaxValue = 200;` (also `MinValue`, `IsAutomaticMinValue`). Data-label number format follows Excel custom patterns via `DataLabels.NumberFormat` (for example `"\"$\"#,##0"`).
+Hide the legend with `chart.ShowLegend = false`. Fix an axis scale with `chart.ValueAxis.IsAutomaticMaxValue = false; chart.ValueAxis.MaxValue = 200;` (also `MinValue`, `IsAutomaticMinValue`). Axis tick-label number format (e.g. percentage on a secondary axis) lives on `Axis.TickLabels.NumberFormat` — NOT directly on the Axis: `chart.SecondValueAxis.TickLabels.NumberFormat = "0%"`. Data-label number format follows Excel custom patterns via `Series.DataLabels.NumberFormat` (for example `"\"$\"#,##0"`).
 
 ## Render to image
 
@@ -185,3 +225,4 @@ workbook.Save("combo.xlsx", SaveFormat.Xlsx);
 - cross-platform-deployment.md - fonts on Linux/Docker so chart text renders correctly.
 - cell-values-and-data.md - writing the series source data.
 - images-and-shapes.md - positioning pictures and other drawing objects.
+
