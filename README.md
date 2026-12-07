@@ -9,6 +9,8 @@ A collection of self-verifying SKILLs for working with Aspose.Cells in coding ag
 | [aspose-cells-java-skill](aspose-cells-java-skill/) | Java — create, read, edit, convert, and render spreadsheets with Aspose.Cells for Java |
 | [aspose-cells-net-skill](aspose-cells-net-skill/) | C#/.NET — create, read, edit, convert, and render spreadsheets |
 | [aspose-cells-python-via-net-skill](aspose-cells-python-via-net-skill/) | Python via .NET — same capabilities with the `aspose-cells-python` package |
+| [aspose-cells-nodejs-via-java-skill](aspose-cells-nodejs-via-java-skill/) | Node.js via Java — create, read, edit, convert, and render spreadsheets with the `aspose.cells` package |
+| [aspose-cells-nodejs-via-cpp-skill](aspose-cells-nodejs-via-cpp-skill/) | Node.js via C++ — create, read, edit, convert, and render spreadsheets with the native `aspose.cells.node` package |
 
 ### GridJs Skills  -UI Component
 

@@ -3,7 +3,7 @@
 ## Install the correct binding
 
 ```bash
-npm install aspose.cells.node@26.9.0
+npm install aspose.cells.node
 ```
 
 Use CommonJS and the property-first API:
@@ -17,6 +17,8 @@ workbook.save("hello.xlsx", cells.SaveFormat.Xlsx);
 ```
 
 Do not substitute `aspose.cells` (Java binding); that is a different package and requires a JDK. The C++ binding is a native Node addon — no JDK is required.
+
+Keep `const cells = require("aspose.cells.node")` **contiguously at the top level**. A `const` inserted mid-block is block-scoped, and later top-level uses then throw `ReferenceError`.
 
 ## Native addon compatibility
 

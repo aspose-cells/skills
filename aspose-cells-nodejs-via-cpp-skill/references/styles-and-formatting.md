@@ -12,7 +12,7 @@ const cell = workbook.worksheets.get(0).cells.get("A1");
 cell.putValue("Total");
 
 const style = cell.getStyle();
-style.font.isBold = true;
+style.font.setIsBold(true);
 style.font.color = cells.Color.DarkBlue;
 style.custom = "#,##0.00";
 cell.setStyle(style);
@@ -30,7 +30,7 @@ const cells = require("aspose.cells.node");
 const workbook = new cells.Workbook();
 const sheet = workbook.worksheets.get(0);
 const style = workbook.createStyle();
-style.font.isBold = true;
+style.font.setIsBold(true);
 style.custom = "#,##0.00";
 style.horizontalAlignment = cells.TextAlignmentType.Right;
 
@@ -43,7 +43,7 @@ Use narrower flags instead of `all = true` when the operation must preserve exis
 
 ## Borders and fills
 
-Style components are mutable objects reached through properties. Configure them before writing the style back to a cell or applying it to a range. Prefer named/static Aspose `Color` values known to the installed release over constructing colors with an untested argument order.
+Style components are mutable objects reached through properties. Configure them before writing the style back to a cell or applying it to a range. Colors are **named only** — `cells.Color.DarkBlue`, `cells.Color.Red`; this binding has no `Color.fromArgb` (that call exists on the Java binding).
 
 ## Conditional formatting
 
@@ -72,7 +72,7 @@ const conditionIndex = conditions.addCondition(
   ""
 );
 const condition = conditions.get(conditionIndex);
-condition.style.font.isBold = true;
+condition.style.font.setIsBold(true);
 ```
 
 Verify operator-specific formula arguments against the installed API; operators that need one value must not be given a made-up second expression. Conditional formatting is evaluated by Excel/compatible consumers, and it does not replace explicit formula recalculation when another API reads cached formula results.

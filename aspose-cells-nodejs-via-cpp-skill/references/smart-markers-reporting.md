@@ -1,6 +1,6 @@
 # Smart markers reporting
 
-`aspose.cells.node` (the C++ binding) does **not** provide `WorkbookDesigner` or Smart Markers processing in 26.9.0. The `&=marker` template syntax and the Java binding's `WorkbookDesigner.setDataSource()` / `process()` workflow do not exist in this package. Do not copy Smart Marker examples from Aspose.Cells for Java or other bindings into C++ code.
+`aspose.cells.node` (the C++ binding) does **not** provide `WorkbookDesigner` or Smart Markers processing. The `&=marker` template syntax and the Java binding's `WorkbookDesigner.setDataSource()` / `process()` workflow do not exist in this package. Do not copy Smart Marker examples from Aspose.Cells for Java or other bindings into C++ code.
 
 ## Fill a report with ordinary cell writes
 
@@ -26,7 +26,8 @@ workbook.save("report.xlsx", cells.SaveFormat.Xlsx);
 
 ## If Smart Markers are required
 
-- Confirm the installed Node binding actually exposes a designer/marker API before writing any `&=` template. In 26.9.0 it does not.
+- Confirm the installed Node binding actually exposes a designer/marker API before writing any `&=` template. It does not.
+- Never emit `WorkbookDesigner`, `setDataSource()`, or `process()` for this binding.
 - Otherwise generate the report with ordinary writes as above, or use a different Aspose.Cells binding that documents Smart Markers support.
 - Recalculate formulas after writing data when formulas depend on the inserted rows.
 - Verify merged cells, styles, and row insertion against the final saved artifact rather than assuming template processing will handle them.

@@ -85,4 +85,6 @@ validation.type = cells.ValidationType.List;
 validation.formula1 = '"Open,Closed"';
 ```
 
-Use worksheet protection only after setting the desired editable cells and protection options. Protection is not encryption; use file encryption when confidentiality is required.
+`CellArea` fields are **camelCase** (`startRow`, `endRow`, `startColumn`, `endColumn`). PascalCase names silently create stray properties instead of throwing.
+
+Use worksheet protection only after setting the desired editable cells and protection options. `Worksheet.protect` requires the **3-argument** overload `(type, password, oldPassword)`; a 2-argument call throws. `Workbook.protect` is the opposite — 2 arguments work and 3 throw. Protection is not encryption; use file encryption when confidentiality is required.

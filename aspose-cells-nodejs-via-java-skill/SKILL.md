@@ -26,11 +26,12 @@ Aspose.Cells is an in-memory document object model, not Excel. Formulas, charts,
 10. **Node streams are not automatically Java streams.** Stream opening is asynchronous and uses `Workbook.createWorkbookFromStream(stream, callback)`; static saving uses `Workbook.saveToStream(workbook, stream, options)`. Verify the stream type against the installed release. See [conversion](references/conversion-and-rendering.md).
 11. **Refresh charts and pivots.** Call `chart.calculate()` before rendering and refresh the pivot cache before `pivot.calculateData()`. See [charts](references/charts.md) and [pivots](references/pivot-tables.md).
 12. **Tune large files deliberately.** Load with `MemorySetting.MEMORY_PREFERENCE`; keep one workbook per execution context. See [performance](references/performance-and-large-files.md).
-13. **Smart markers need compatible data sources.** JavaBean/collection sources are not plain JavaScript object/array substitutes. See [smart markers](references/smart-markers-reporting.md).
+13. **Smart markers need the JSON data source.** Plain JavaScript objects, arrays, and `JSON.parse()` output do not bind across the bridge; pass a JSON string to `designer.setJsonDataSource()`. See [smart markers](references/smart-markers-reporting.md).
 14. **Preserve macro formats.** Saving VBA content as `.xlsx` removes macros. Use `.xlsm` or another macro-enabled format. See [VBA](references/vba-macros.md).
 15. **Sign last.** Editing or saving after digital signing invalidates the signature. Certificate bytes require Java-compatible data, not an assumed `Buffer` conversion. See [signatures](references/digital-signatures-and-document-properties.md).
 16. **Slicers attach to pivots or tables.** Sparkline colors use `CellsColor`, not `Color` directly. See [slicers](references/slicers-and-sparklines.md).
 17. **Printing is unavailable.** Node via Java does not support the Java printing APIs. Render to PDF/images and print with platform tooling. See [conversion](references/conversion-and-rendering.md).
+18. **Keep the Java member names.** This binding is the Java API over a JNI bridge: camelCase methods (`getPivotCache()`, `calculateData()`) and SCREAMING enum members (`PivotFieldType.ROW`, `PIVOT_TABLE_STYLE_MEDIUM_10`). Never derive a name from the .NET property and never snake_case it.
 
 ## Quickstart
 
@@ -62,7 +63,7 @@ workbook.save("output.xlsx", cells.SaveFormat.XLSX);
 | Sheets, rows, columns, ranges, tables, validation, protection | [Worksheets, rows, and columns](references/worksheets-rows-columns.md) |
 | Pictures, text boxes, shapes, comments | [Images and shapes](references/images-and-shapes.md) |
 | Chart creation, series, rendering | [Charts](references/charts.md) |
-| Pivot creation, fields, cache refresh | [Pivot tables](references/pivot-tables.md) |
+| Pivot creation, fields, show-values-as, top-N, sort, grouping, cache refresh | [Pivot tables](references/pivot-tables.md) |
 | XLSX/CSV/PDF/HTML/images, streams, page layout | [Conversion and rendering](references/conversion-and-rendering.md) |
 | Large files, memory, worker isolation | [Performance and large files](references/performance-and-large-files.md) |
 | `&=` template markers and data sources | [Smart markers](references/smart-markers-reporting.md) |
@@ -73,7 +74,7 @@ workbook.save("output.xlsx", cells.SaveFormat.XLSX);
 
 ## Version assumptions
 
-Examples target **Aspose.Cells for Node.js via Java 26.9.0** (`aspose.cells@26.9.0`) and its documented JavaBean API. This is a pinned reference baseline, not a claim that it is the newest release. Check the installed package before using version-sensitive overloads.
+This skill documents the current JavaBean API. Check the installed package before using version-sensitive overloads.
 
 Official references:
 

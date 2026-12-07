@@ -3,7 +3,7 @@
 ## Install the correct binding
 
 ```bash
-npm install aspose.cells@26.9.0
+npm install aspose.cells
 ```
 
 Use CommonJS and the JavaBean API:

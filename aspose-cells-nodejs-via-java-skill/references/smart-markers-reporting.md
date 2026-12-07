@@ -25,12 +25,34 @@ Markers such as `&=Orders.Product` require a compatible object/collection data s
 
 Before generating a repeating-report implementation:
 
-1. Identify the exact `setDataSource()` overload exposed by the installed release.
-2. Construct the documented Java-compatible source through the bridge, or perform explicit per-cell/template-row writes instead.
+1. Identify the exact `setDataSource()` / `setJsonDataSource()` overload exposed by the installed release.
+2. Use the JSON data source (below) or perform explicit per-cell/template-row writes instead.
 3. Test field/property resolution, empty collections, null values, and row insertion behavior.
 4. Recalculate formulas after processing if formulas depend on inserted data.
 
 Do not pass `JSON.parse()` output or a normal JavaScript array and assume designer reflection will work. The scalar example above must not be generalized into an unsupported collection example.
+
+## The route that works on this binding
+
+Plain JavaScript objects, arrays, and `JSON.parse()` output do **not** bind — the bridge cannot turn them into a JavaBean or a Java array. Use the **JSON** data source:
+
+```javascript
+designer.setJsonDataSource("Orders", '[{"Product":"Apple","Qty":3}]');
+```
+
+The JSON root must be the **row array directly** — `'[{"F":"v"}]'` — never `{"rows": [...]}`. The marker source segment (`Orders`) must match the name passed to `setJsonDataSource`.
+
+The package exposes neither `ICellsDataTable` nor `CellsDataTableFactory`, so there is no custom row-iterator route on this binding.
+
+## Header and footer markers
+
+```javascript
+designer.setEnableHeaderFooterMarkers(true);   // otherwise they stay literal
+```
+
+## Image markers need a data URI
+
+`&=Source.Photo(Picture:FitToCell)` expects the field to hold a `data:image/png;base64,…` value. A bare base64 string embeds nothing.
 
 ## Troubleshooting
 

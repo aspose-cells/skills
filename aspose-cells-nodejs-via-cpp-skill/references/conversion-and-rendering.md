@@ -74,7 +74,7 @@ Text export normally targets the active worksheet unless configured otherwise. S
 
 ## Printing
 
-`aspose.cells.node` does not expose a direct printer API such as `SheetRender.toPrinter()` in 26.9.0. Render to PDF or images with `WorkbookRender`/`SheetRender`, then hand the resulting file to an operating-system or service-side printing component. Configure page margins, paper size, and orientation before rendering; do not rely on defaults.
+`aspose.cells.node` does not expose a direct printer API such as `SheetRender.toPrinter()`. Render to PDF or images with `WorkbookRender`/`SheetRender`, then hand the resulting file to an operating-system or service-side printing component. Configure page margins, paper size, and orientation before rendering; do not rely on defaults.
 
 ```javascript
 const cells = require("aspose.cells.node");

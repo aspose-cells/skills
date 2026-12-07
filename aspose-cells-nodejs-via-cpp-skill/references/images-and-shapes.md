@@ -18,7 +18,7 @@ workbook.save("picture.xlsx", cells.SaveFormat.Xlsx);
 
 Setting both dimensions can distort the image. Preserve the source aspect ratio when only one dimension should drive resizing. Choose placement behavior deliberately when rows/columns can move or resize; do not assume all consumers interpret anchor behavior identically.
 
-For a service, resolve the source path explicitly and verify that the file exists before adding it. The C++ binding can accept file paths directly; do not pass a `Buffer` unless the installed release documents that overload.
+For a service, resolve the source path explicitly and verify that the file exists before adding it. `Pictures.add(row, col, Buffer | Uint8Array | path)` are the working forms, so `fs.readFileSync` is fine; the native binding cannot consume a Node `fs.ReadStream`.
 
 ## Add a text box
 
