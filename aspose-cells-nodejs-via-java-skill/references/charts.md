@@ -47,6 +47,14 @@ chart.toPdf("chart.pdf");
 
 Use version-specific `ImageOrPrintOptions` when output dimensions, format, or quality must be controlled. Install source fonts in the rendering environment and test text clipping on the production OS.
 
+## Common API mistakes
+
+- **`CategoryData` on an individual `Series`.** It belongs to the collection `chart.getNSeries()`. Set it once per chart: `chart.getNSeries().setCategoryData("A1:A10")` — never per series.
+- **`DataLabels.setStyle()` does not exist.** Configure `dataLabels.getFont()` for color, size, and bold, or copy an existing font with `dataLabels.applyFont(font)`.
+- **`ChartPoint.getDataLabel()` does not exist.** The property is always plural, even on a single point: `chartPoint.getDataLabels()`.
+- **`new Series()` / `new ChartPoint()` fail.** These classes have no public constructor. Get them from the chart: `chart.getNSeries().add("B2:B4", true)`, `chart.getNSeries().get(i)`, `chart.getNSeries().get(s).getPoints().get(i)`.
+- **`chart.getChartTitle()` does not exist.** The property is `getTitle()`: `chart.getTitle().setText("Revenue")`. Axis titles follow the same pattern: `chart.getCategoryAxis().getTitle().setText("Region")`.
+
 ## Troubleshooting
 
 - Blank chart: verify source ranges, cached values, and the `calculate()` call.
