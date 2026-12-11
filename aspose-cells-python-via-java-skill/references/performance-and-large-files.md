@@ -113,7 +113,7 @@ cells = sheet.getCells()
 
 style = workbook.createStyle()
 style.getFont().setBold(True)
-style.setNumber("#,##0.00")
+style.setCustom("#,##0.00")
 
 flag = StyleFlag()
 flag.setFontBold(True)
@@ -160,6 +160,7 @@ When producing several formats, reuse the in-memory workbook:
 ```python
 from asposecells.api import SaveFormat
 
+workbook = Workbook("circular.xlsx")
 workbook.calculateFormula()
 workbook.save("out.xlsx", SaveFormat.XLSX)
 workbook.save("out.pdf", SaveFormat.PDF)

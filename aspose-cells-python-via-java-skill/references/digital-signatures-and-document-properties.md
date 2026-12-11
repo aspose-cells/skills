@@ -29,26 +29,6 @@ else:
 A workbook that was modified after signing typically fails validation; re-sign
 after edits.
 
-## Signing
-
-Signing requires a certificate object from your PKI (for example an
-`X509Certificate` loaded from a keystore). The binding exposes
-`DigitalSignatureCollection.add(signature)` and the `DigitalSignature` setters
-(`setCertificate`, `setSignTime`, `setComments`, `setText`, `setProviderId`), but
-the certificate-loading path is environment-specific and must be supplied by you.
-
-```python
-# Skeleton only: supply a real certificate and a valid signature object.
-collection = workbook.getDigitalSignature()
-collection.add(signature)
-workbook.save("signed.xlsx")
-```
-
-Do not claim a document is signed just because `add(...)` was called. Reopen the
-saved file and check `isDigitallySigned()` and `isValid()`. Also confirm that the
-target format preserves the signature; converting to PDF or another format is a
-separate signing concern.
-
 ## Built-in document properties
 
 ```python

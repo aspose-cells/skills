@@ -58,8 +58,9 @@ if not jpype.isJVMStarted():
 
 from asposecells.api import License, Workbook
 
-license_path = os.path.abspath("licenses/Aspose.Cells.lic")
-License().setLicense(license_path)
+lic = License()
+licPath = "licenses\\Aspose.Cells.lic"
+lic.setLicense(licPath)
 
 workbook = Workbook()
 if not workbook.isLicensed():

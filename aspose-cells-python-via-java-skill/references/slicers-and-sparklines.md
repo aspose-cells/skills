@@ -91,7 +91,7 @@ for r, values in enumerate([[3, 5, 4, 7], [9, 6, 8, 5], [2, 4, 6, 3]]):
 
 # type, data range, isVertical, location range
 index = sheet.getSparklineGroups().add(
-    SparklineType.LINE, "A1:D3", False, "E1:E3"
+    SparklineType.LINE, "A1:D3", False, CellArea.createCellArea("E1","E3")
 )
 group = sheet.getSparklineGroups().get(index)
 group.setShowHighPoint(True)
