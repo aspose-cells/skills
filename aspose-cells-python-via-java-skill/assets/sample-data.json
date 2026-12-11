@@ -1,0 +1,8 @@
+[
+  {"Region": "North", "Quarter": "Q1", "Amount": 125, "Units": 10},
+  {"Region": "South", "Quarter": "Q1", "Amount": 99, "Units": 8},
+  {"Region": "West", "Quarter": "Q1", "Amount": 140, "Units": 12},
+  {"Region": "North", "Quarter": "Q2", "Amount": 150, "Units": 11},
+  {"Region": "South", "Quarter": "Q2", "Amount": 110, "Units": 9},
+  {"Region": "West", "Quarter": "Q2", "Amount": 160, "Units": 13}
+]
