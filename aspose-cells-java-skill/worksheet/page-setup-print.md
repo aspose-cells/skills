@@ -35,6 +35,23 @@ ps.setFooter(0, "&P of &N");                                 // page footer cent
 The `&` codes mirror Excel's header/footer markup: `&P` page number,
 `&N` total, `&D` date, `&T` time, `&A` sheet name, `&F` file name.
 
+## HTML header / footer
+
+`setHtmlHeaderFooter(type, section, html)` writes a header/footer
+section as HTML instead of `&`-code markup.
+
+```java
+PageSetup ps = ws.getPageSetup();
+ps.setHFDiffOddEven(true);                       // required for EVEN_* types
+ps.setHtmlHeaderFooter(HeaderFooterType.EVEN_HEADER, 1,
+        "<span style='color:#C00000'>Confidential</span>");
+```
+
+`type` is a `HeaderFooterType` constant — `HeaderFooterType.DEFAULT_HEADER` /
+`HeaderFooterType.DEFAULT_FOOTER`, `ODD_*`, `EVEN_*`, `FIRST_PAGE_*`. `section` is
+0 = left, 1 = centre, 2 = right. `FIRST_PAGE_*` additionally needs
+`ps.setHFDiffFirst(true)`; `EVEN_*` needs `ps.setHFDiffOddEven(true)`.
+
 ## Print area & page breaks
 
 ```java

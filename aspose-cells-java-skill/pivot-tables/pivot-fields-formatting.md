@@ -24,6 +24,10 @@ pt.addFieldToArea(PivotFieldType.PAGE,   1);    // report filter
 pt.addFieldToArea(PivotFieldType.ROW,    0);    // rows
 pt.addFieldToArea(PivotFieldType.COLUMN, 2);    // columns
 pt.addFieldToArea(PivotFieldType.DATA,   3);    // values
+
+// per-area collections also add by source-column name and reorder:
+pt.getRowFields().add("Product");                // add by name
+pt.getRowFields().moveTo(0, 2);                  // move field 0 to position 2
 ```
 
 ## Value field functions
@@ -74,6 +78,7 @@ pt.addFieldToArea(PivotFieldType.ROW, 0);
 
 PivotField year = pt.getRowFields().get(0);
 year.sortBy(SortOrder.ASCENDING, 0, null);                // by data field #0
+year.sortBy(SortOrder.DESCENDING, "Total Amount", null);  // by data-field name
 
 year.getPivotItems().get(0).setHidden(true);             // hide the 1st item (e.g., 2019)
 year.getPivotItems().get(1).setHidden(true);             // hide the 2nd item (e.g., 2020)
@@ -83,6 +88,25 @@ year.getPivotItems().get(1).setHidden(true);             // hide the 2nd item (e
 index `i` in the field. For text labels, the `String` overload
 (`field.hideItem(String itemValue, boolean isHidden)`) is still the
 shortest form.
+
+## Page-field (report filter) selection
+
+```java
+Workbook wb = new Workbook();
+Worksheet ws = wb.getWorksheets().add("Summary");
+PivotTable pt = ws.getPivotTables().add("=Sheet1!$A$1:$C$5", "A3");
+pt.addFieldToArea(PivotFieldType.PAGE, 0);
+
+PivotField page = pt.getPageFields().get(0);
+page.setPageFilterItem(1);                       // show only item #1
+page.setPageFilterItem(PivotItem.PAGE_FILTER_ALL_ITEMS);   // "(All)"
+page.setMultipleItemSelection(true);             // allow multi-select in the filter
+```
+
+`setPageFilterItem(int)` replaces `setCurrentPageItem(int)`, and
+`setMultipleItemSelection(boolean)` replaces
+`setMultipleItemSelectionAllowed(boolean)`. The "(All)" sentinel is
+`PivotItem.PAGE_FILTER_ALL_ITEMS` (was `PivotItem.ALL_PAGE_ITEMS_INDEX`).
 
 ## Top-N
 
@@ -130,7 +154,9 @@ prelude's `java.awt.Color`.
 - **`sortBy(...)` field index is 0-based within the data area** —
   different from the source range. `setAutoSortField` /
   `setAscendSort` / `setAutoShow*` are deprecated; use `sortBy(...)`,
-  `getSortSetting()`, `top10AutoShow(...)`.
+  `getSortSetting()`, `top10AutoShow(...)`. Prefer the
+  `(SortOrder, int, String)` and `(SortOrder, String, String)` overloads —
+  `(SortOrder, int)` and `(SortOrder, int, int, String)` are obsolete.
 - **`setSubtotals` is additive** — pass each subtotal type
   individually; passing one type leaves others untouched.
 - **`addFieldToArea` over a `DATA` field changes the consolidation

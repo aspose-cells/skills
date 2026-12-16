@@ -30,6 +30,15 @@ wb.save("out.xls", SaveFormat.EXCEL_97_TO_2003);
 wb.save("out.ods", SaveFormat.ODS);
 ```
 
+## Word (DOCX)
+
+```java
+DocxSaveOptions docx = new DocxSaveOptions();
+docx.setExportHiddenRows(false);                 // skip hidden rows
+docx.setSaveAsEditableShapes(true);              // shapes stay editable in Word
+wb.save("out.docx", docx);
+```
+
 ## Format-specific options (use these)
 
 | To     | Options class                          | Skill                                       |
@@ -41,6 +50,7 @@ wb.save("out.ods", SaveFormat.ODS);
 | JSON   | `JsonSaveOptions`                      | `../rendering/csv-json-txt-export.md`       |
 | XLSX   | `OoxmlSaveOptions` (all OOXML formats) | this file                                   |
 | XLS    | `XlsSaveOptions`                       | this file                                   |
+| DOCX   | `DocxSaveOptions`                      | this file                                   |
 
 ```java
 PdfSaveOptions pdf = new PdfSaveOptions();

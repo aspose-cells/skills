@@ -61,6 +61,30 @@ Use `pt.refresh()` only after you replaced the source range or changed
 its contents from outside the workbook (e.g. an SQL query). Every
 pivot table sharing the same cache is recalculated too.
 
+## Refresh options
+
+```java
+Workbook wb = new Workbook("report.xlsx");
+PivotTable pt = wb.getWorksheets().get(0).getPivotTables().get(0);
+
+PivotTableRefreshOption opt = new PivotTableRefreshOption();
+opt.setSignificantDigitsType(SignificantDigitsType.G_17);  // numeric precision
+pt.refresh(opt);
+```
+
+`SignificantDigitsType` constants: `SignificantDigitsType.DIGITS_15`,
+`SignificantDigitsType.G_17`, `SignificantDigitsType.ROUNDING_17`;
+the default is `CellsHelper.getSignificantDigitsType()`.
+
+Pivot-cache behaviour flags:
+
+```java
+PivotTable pt = wb.getWorksheets().get(0).getPivotTables().get(0);
+PivotCache cache = pt.getPivotCache();
+cache.setAutoRefresh(true);                      // refresh when the file opens
+cache.setDataSourceClean(true);                  // drop existing records before refresh
+```
+
 ## Pitfalls
 
 - **Use `pt.refresh()` only for source swaps.** Routine edits followed

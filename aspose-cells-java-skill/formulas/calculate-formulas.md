@@ -41,7 +41,7 @@ of a one-off expression; no cell is modified.
 Workbook wb = new Workbook();
 CalculationOptions opts = new CalculationOptions();
 opts.setIgnoreError(true);                      // skip #REF! / #DIV/0! cells
-opts.setCalcStackSize(32);                      // bigger evaluation stack
+opts.setRecursionLimit(500);                    // cell budget per recursive chain (default 200)
 opts.setPrecisionStrategy(CalculationPrecisionStrategy.DECIMAL);
 
 wb.calculateFormula(opts);

@@ -61,6 +61,26 @@ OleObject ole = ws.getOleObjects().get(idx2);
 ole.setDisplayAsIcon(true);                       // Word icon, double-click to open
 ```
 
+## Text formatting, rotation & lock
+
+```java
+Shape s = ws.getShapes().get(0);
+
+s.setRotation(45);                               // degrees, clockwise
+
+// Text options chain (getTextBoxOptions() is obsolete):
+// Shape.getTextOptions() -> TextOptions -> getTextbox() -> TextBoxOptions
+TextBoxOptions tbox = s.getTextOptions().getTextbox();
+tbox.setVerticalAlignment(ShapeTextVerticalAlignmentType.MIDDLE);
+tbox.setTextDirection(TextVerticalType.VERTICAL_90);
+
+// Text outline: TextOptions.getLine() (getOutline() is obsolete)
+s.getTextOptions().getLine().setWeight(1.5);
+
+// Lock the text (not the shape) while the sheet is protected
+s.setLockedText(true);
+```
+
 ## WordArt
 
 ```java

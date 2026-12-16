@@ -43,6 +43,24 @@ for (int i = 0; i < points.getCount(); i++) {
 }
 ```
 
+## Map chart colour scale
+
+For map charts (`ChartType.MAP`), `Series.getColorScale()` returns a
+`MapChartColorScale` with three stops — min / middle / max — each a
+`MapChartColorStop` carrying a type (`MapChartColorType.AUTOMATIC`,
+`NUMBER`, `PERCENT`), a value, and a colour.
+
+```java
+Chart chart = ws.getCharts().get(0);
+Series s = chart.getNSeries().get(0);
+
+MapChartColorScale scale = s.getColorScale();
+MapChartColorStop max = scale.getMaxColorStop();
+max.setType(MapChartColorType.PERCENT);
+max.setValue(90.0);                              // colour from the 90th percentile up
+max.setColor(com.aspose.cells.Color.fromArgb(0xC00000));
+```
+
 ## Data labels
 
 ```java

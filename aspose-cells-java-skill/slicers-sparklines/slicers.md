@@ -102,6 +102,15 @@ slicer.unselectItems(new String[]{"West"});
 slicer.clearFilter();                              // reset to all selected
 ```
 
+Item labels — the captions shown on the slicer buttons — are readable
+without walking the cache:
+
+```java
+Slicer slicer = ws.getSlicers().get(0);
+String first = slicer.getItemLabel(0);            // label of item #0
+String[] all = slicer.getAllItemLabels();
+```
+
 ## Pitfalls
 
 ### Slicer over a table needs the table, not raw cells

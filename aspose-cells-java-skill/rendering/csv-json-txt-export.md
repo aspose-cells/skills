@@ -75,6 +75,11 @@ wb.save("out.json", j);
 - **JSON export** produces a flat array if all columns are simple;
   use `setExportNestedStructure(true)` for nested objects based on
   repeated keys.
+- **26.12 renamed some generated-JSON property names/values** —
+  PageSetup, rows/columns, data validation, AutoFilter, sort state,
+  conditional formats, tables, and merged cells now align with the
+  Excel JavaScript API. Downstream parsers written against older
+  output need re-checking.
 
 ## Related
 

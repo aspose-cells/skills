@@ -39,13 +39,14 @@ wb.calculateFormula();
 | `getFormulaSettings().getForceFullCalculation()`     | Read back whether full recalc is enabled   |
 | `getWriteProtection().setRecommendReadOnly(true)` (+ `.setPassword(p)`) | Recommend open-as-read-only (and optionally password-protect) |
 | `setCheckExcelRestriction()`             | Reject unknown XLSX parts (safer round-trip)|
+| `setShapeDisplayType(ShapeDisplayType.ALL)` | How drawings render — `ShapeDisplayType.ALL`, `ShapeDisplayType.PLACEHOLDERS`, or `ShapeDisplayType.NONE` (replaces `setDisplayDrawingObjects`) |
 
 ## Calculation options
 
 ```java
 CalculationOptions co = new CalculationOptions();
 co.setIgnoreError(true);                       // do not propagate #REF etc.
-co.setCalcStackSize(64);                       // parallel calc thread stack
+co.setRecursionLimit(500);                     // cell budget per recursive chain (default 200)
 co.setCustomEngine(new AbstractCalculationEngine() {
     @Override public void calculate(CalculationData data) {
         if ("MY_UDF".equals(data.getFunctionName())) {

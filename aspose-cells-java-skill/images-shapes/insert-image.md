@@ -22,8 +22,8 @@ int idx = ws.getPictures().add(5, 0, "logo.png");  // row, column
 Picture pic = ws.getPictures().get(idx);
 
 pic.setTitle("Our Logo");
-pic.setWidthScale(80);                            // 80 %
-pic.setHeightScale(80);
+pic.setScaleWidth(80);                            // 80 % of the original size
+pic.setScaleHeight(80);
 ```
 
 ## Positioned absolutely (pixel coordinates)

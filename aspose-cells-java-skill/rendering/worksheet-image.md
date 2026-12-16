@@ -43,6 +43,7 @@ for (int s = 0; s < wb.getWorksheets().getCount(); s++) {
 | GIF            | `ImageType.GIF`           |
 | TIFF           | `ImageType.TIFF`          |
 | EMF / SVG / …  | `ImageType.EMF` etc.      |
+| WDP            | `ImageType.WDP`          |
 
 For TIFF quality use `TiffCompression` enum and
 `imgOpts.setTiffCompression(...)`.
