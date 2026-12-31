@@ -37,6 +37,7 @@ s.setHorizontalAlignment(TextAlignmentType.CENTER);
 StyleFlag flag = new StyleFlag();
 flag.setFont(true);
 flag.setAlignments(true);
+flag.setNumberFormat(true);          // number format only - NOT setNumber()
 
 ws.getCells().createRange("A1:Z1").applyStyle(s, flag);
 ```
@@ -56,6 +57,10 @@ cell.setStyle(s);
 ```
 
 `Style.setCustom(...)` overrides `setNumber`.
+
+Note: `Style.setNumber(int)` sets the **built-in number format index** on the Style itself.
+To push a Style's number format onto cells via `applyStyle`, use `StyleFlag.setNumberFormat(true)` -
+NOT `StyleFlag.setNumber(true)` (that method does not exist on StyleFlag).
 
 ## Borders
 

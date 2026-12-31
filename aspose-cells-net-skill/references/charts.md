@@ -145,6 +145,65 @@ workbook.Save("custom.xlsx", SaveFormat.Xlsx);
 
 Hide the legend with `chart.ShowLegend = false`. Fix an axis scale with `chart.ValueAxis.IsAutomaticMaxValue = false; chart.ValueAxis.MaxValue = 200;` (also `MinValue`, `IsAutomaticMinValue`). Axis tick-label number format (e.g. percentage on a secondary axis) lives on `Axis.TickLabels.NumberFormat` — NOT directly on the Axis: `chart.SecondValueAxis.TickLabels.NumberFormat = "0%"`. Data-label number format follows Excel custom patterns via `Series.DataLabels.NumberFormat` (for example `"\"$\"#,##0"`).
 
+## Map chart color scale (26.11+ only)
+
+Map charts use ChartType.Map. The ColorScale on the first Series controls 2-color or 3-color fills. The API is new in Aspose.Cells 26.11 — do not use on earlier versions.
+
+> Do NOT invent ChartType.FilledMap — the correct enum value is ChartType.Map.
+> Do NOT set series.CategoryData — CategoryData lives on chart.NSeries, not on individual Series (see pitfalls above).
+
+Series.ColorScale gives you three color stops: MinColorStop, MiddleColorStop, MaxColorStop. Each stop has a Type (MapChartColorType.Automatic / Number / Percent), a numeric Value, and a Color.
+
+Set all three stops for a **3-color gradient**:
+
+```csharp
+using System;
+using System.Drawing;
+using Aspose.Cells;
+using Aspose.Cells.Charts;
+
+Workbook workbook = new Workbook();
+Worksheet worksheet = workbook.Worksheets[0];
+
+worksheet.Cells["A1"].PutValue("Country");
+worksheet.Cells["B1"].PutValue("Sales");
+worksheet.Cells["A2"].PutValue("United States"); worksheet.Cells["B2"].PutValue(150000);
+worksheet.Cells["A3"].PutValue("Canada");       worksheet.Cells["B3"].PutValue(85000);
+worksheet.Cells["A4"].PutValue("Germany");      worksheet.Cells["B4"].PutValue(120000);
+
+Chart chart = worksheet.Charts[worksheet.Charts.Add(ChartType.Map, 5, 0, 20, 8)];
+chart.NSeries.Add("B2:B4", true);
+chart.NSeries.CategoryData = "A2:A4";
+
+Series series = chart.NSeries[0];
+
+series.ColorScale.MinColorStop.Type = MapChartColorType.Automatic;
+series.ColorScale.MinColorStop.Value = 30;
+series.ColorScale.MinColorStop.Color = Color.Red;
+
+series.ColorScale.MiddleColorStop.Type = MapChartColorType.Number;
+series.ColorScale.MiddleColorStop.Value = 60;
+series.ColorScale.MiddleColorStop.Color = Color.Blue;
+
+series.ColorScale.MaxColorStop.Type = MapChartColorType.Percent;
+series.ColorScale.MaxColorStop.Value = 90;
+series.ColorScale.MaxColorStop.Color = Color.Yellow;
+
+workbook.Save("output_3Color.xlsx", SaveFormat.Xlsx);
+```
+
+For a **2-color gradient**, set series.ColorScale.Count = 2 after configuring stops — this hides the middle stop and uses only min + max.
+
+```csharp
+series.ColorScale.Count = 2;
+workbook.Save("output_2Color.xlsx", SaveFormat.Xlsx);
+```
+
+Key points:
+- MiddleColorStop is only used in 3-color mode (Count = 3, the default).
+- MapChartColorType.Automatic lets Excel pick the threshold; Number uses an absolute value; Percent is 0–100.
+- Map charts still do **not** render via ToImage / ToPdf (see pitfalls above). They save correctly to .xlsx and display in Excel.
+
 ## Render to image
 
 Always `Calculate()` first. `ImageOrPrintOptions` controls resolution and format.
