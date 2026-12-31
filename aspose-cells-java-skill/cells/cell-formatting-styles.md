@@ -45,6 +45,24 @@ ws.getCells().createRange("A1:Z1").applyStyle(s, flag);
 Use `StyleFlag` to choose which sub-fields are applied — copying every
 field can clobber existing per-cell data formats.
 
+WARNING - common signature mistakes (all INVALID in Java):
+- range.applyStyle(style) with ONE argument does NOT exist. applyStyle
+  always takes two args: (Style style, StyleFlag flag) on both Cells and Range.
+- cells.getRange("A1:Z1") does NOT exist. Create a range with
+  ws.getCells().createRange("A1:Z1") (or cells.createRange(...)).
+- StyleFlag.setNumber(true) does NOT exist. Use StyleFlag.setNumberFormat(true)
+  to push a Style number format. (Style.setNumber(int) DOES exist - it sets
+  the built-in number format index on the Style itself.)
+
+Valid pattern:
+```java
+Style s = wb.createStyle();
+s.setCustom("[Red]0;[Black]0");
+StyleFlag flag = new StyleFlag();
+flag.setNumberFormat(true);
+ws.getCells().createRange("C2:C6").applyStyle(s, flag);
+```
+
 ## Number / date formats
 
 ```java
